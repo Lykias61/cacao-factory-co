@@ -1,0 +1,21 @@
+.to-top{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));z-index:18;width:46px;height:46px;border-radius:50%;border:1px solid #bd9867;background:radial-gradient(circle at 34% 18%,#875e41,#513426 68%,#38231b);color:#fff5e2;box-shadow:0 4px 0 #332016,0 8px 18px #41271735,inset 0 1px 1px #eed9b47a;cursor:pointer;display:grid;place-items:center;transition:transform .25s}
+.to-top[hidden]{display:none}.to-top svg{filter:drop-shadow(0 2px 1px #311e14);animation:arrow-lift 3s ease-in-out infinite}.to-top:hover,.to-top:focus-visible{transform:perspective(180px) rotateX(12deg) translateY(-2px)}.to-top:active{transform:translateY(2px)}
+@keyframes arrow-lift{0%,65%,100%{transform:perspective(100px) rotateX(5deg)}35%{transform:perspective(100px) translateY(-3px) rotateX(-12deg)}}
+.hero-atmosphere{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+.hero-atmosphere>*{position:absolute;object-fit:cover;filter:sepia(.4) saturate(.7);mask-image:radial-gradient(ellipse closest-side,#000 24%,transparent 100%);animation:ambient-drift 14s ease-in-out infinite alternate}
+.ambient-coffee{left:-6%;top:-12%;width:33%;height:65%;opacity:.20}.ambient-pour{left:29%;bottom:-10%;width:32%;height:55%;opacity:.25;animation-delay:-5s}.ambient-dessert{right:-9%;top:8%;width:28%;height:65%;opacity:.18;animation-delay:-9s}
+@keyframes ambient-drift{from{transform:translate(-1%,1%) scale(1)}to{transform:translate(3%,-2%) scale(1.045)}}
+@media(max-width:760px){.ambient-coffee{width:53%;height:32%;left:-15%;top:-5%}.ambient-pour{width:60%;height:32%;left:46%;bottom:54%}}
+@media(prefers-reduced-motion:reduce){.hero-atmosphere>*,.to-top svg{animation:none}.to-top{transition:none}}
+.language-choice{display:inline-flex;align-items:center;gap:3px;padding:3px;border-radius:22px;background:#eee8dd;box-shadow:inset 2px 2px 5px #d3c8b9,inset -2px -2px 5px #fffaf2}
+.language-choice button{border:0;border-radius:18px;background:transparent;display:flex;align-items:center;gap:5px;color:#563c2b;font:600 11px/1.25 Arial,sans-serif;letter-spacing:.04em;padding:8px;cursor:pointer;transition:box-shadow .24s,transform .24s}
+.language-choice img{width:19px;height:14px;object-fit:cover;border-radius:2px}
+.language-choice button[aria-pressed=true],.language-choice button:hover{background:#faf6ed;box-shadow:2px 2px 5px #cdbfad,-2px -2px 5px #fff}.language-choice button:active{transform:translateY(1px);box-shadow:inset 2px 2px 4px #d1c5b7}
+.menu-wheel{width:min(100%,555px);justify-self:center;margin:0;padding:9px 6px 0}.wheel-sectors{position:relative;isolation:isolate;overflow:hidden;border-radius:50%;aspect-ratio:1;background:#eee7dc;box-shadow:9px 12px 24px #70563932,-7px -7px 25px #fff}
+.wheel-sectors a{position:absolute;inset:0;clip-path:var(--slice);transition:clip-path .45s cubic-bezier(.22,.7,.25,1);display:block}.wheel-sectors img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 62%;transition:transform .5s;transform:translate(var(--x,0),var(--y,0)) scale(.9)}
+.wheel-sectors a:nth-child(1){--open:polygon(0 0,100% 0,100% 100%,0 100%);--slice:polygon(0 0,100% 0,50% 49%,50% 49%);--y:-22%}.wheel-sectors a:nth-child(2){--open:polygon(100% 0,100% 100%,0 100%,0 0);--slice:polygon(100% 0,100% 100%,51% 50%,51% 50%);--x:22%}.wheel-sectors a:nth-child(3){--open:polygon(100% 100%,0 100%,0 0,100% 0);--slice:polygon(100% 100%,0 100%,50% 51%,50% 51%);--y:22%}.wheel-sectors a:nth-child(4){--open:polygon(0 100%,0 0,100% 0,100% 100%);--slice:polygon(0 100%,0 0,49% 50%,49% 50%);--x:-22%}
+.wheel-sectors a.expanded{clip-path:var(--open);z-index:1}.wheel-sectors a.expanded img{transform:none}.wheel-sectors a:focus-visible img{outline:4px solid #ba853e;outline-offset:-6px;border-radius:50%}.menu-wheel figcaption{height:2.2em;margin-top:12px;text-align:center;font:italic clamp(19px,2.1vw,30px)/1.2 var(--display)}
+@media(max-width:760px){.mast nav{flex-wrap:wrap;justify-content:center;gap:0 12px}.mast nav>a{padding:6px 0}.language-choice button{padding:5px}.language-choice img{width:14px;height:11px}.menu-wheel{width:min(90%,395px)}}
+@media(prefers-reduced-motion:reduce){.wheel-sectors a,.wheel-sectors img,.language-choice button{transition:none}}
+
+.wheel-sectors img.wheel-outgoing{position:absolute;inset:0;pointer-events:none}
