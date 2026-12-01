@@ -24,13 +24,14 @@ module.exports = async function handler(req, res) {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SECRET_KEY;
   if (!url || !key) return res.status(503).end();
+  const table = kind === 'iletisim' ? 'cacao_contact_submissions' : 'cacao_franchise_submissions';
   const {'Ad soyad':full_name, 'E-posta adresiniz':email, Telefon:phone, ...details} = data;
   try {
     const headers = {'Content-Type':'application/json', apikey:key, Prefer:'resolution=ignore-duplicates,return=minimal'};
     if (!key.startsWith('sb_secret_')) headers.Authorization = 'Bearer ' + key;
-    const saved = await fetch(new URL('/rest/v1/cacao_submissions?on_conflict=id',url), {
+    const saved = await fetch(new URL(`/rest/v1/${table}?on_conflict=id`,url), {
       method:'POST',headers,signal:AbortSignal.timeout(10000),
-      body:JSON.stringify({id,kind,full_name,email,phone,details,notice_version:'2026-12-01'})
+      body:JSON.stringify({id,full_name,email,phone,details,notice_version:'2026-12-01'})
     });
     return res.status(saved.ok ? 204 : 502).end();
   } catch {
