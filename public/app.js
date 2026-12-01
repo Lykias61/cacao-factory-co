@@ -72,6 +72,7 @@ const caption = wheel.parentElement.querySelector('figcaption');
 const pictured = cacaoMenu.flatMap(category => category.products).filter(product => product.img);
 let visibleProducts = [];
 let wheelTimer;
+let touchResetTimer;
 let wheelRevision = 0;
 function startWheelTimer() {
   clearInterval(wheelTimer);
@@ -93,6 +94,7 @@ async function refreshWheel() {
     image.alt = '';
     link.append(image);
     function reveal() {
+      clearTimeout(touchResetTimer);
       ++wheelRevision;
       clearInterval(wheelTimer);
       link.querySelector('.wheel-outgoing')?.remove();
@@ -102,6 +104,12 @@ async function refreshWheel() {
     }
     link.onpointerenter = reveal;
     link.onfocus = reveal;
+    link.onpointerdown = event => {
+      if (event.pointerType === 'touch') clearTimeout(touchResetTimer);
+    };
+    link.onpointerup = event => {
+      if (event.pointerType === 'touch') scheduleTouchReset();
+    };
     return link;
   });
   try {
@@ -125,11 +133,27 @@ async function refreshWheel() {
   }
 }
 function resetWheel() {
+  clearTimeout(touchResetTimer);
   wheel.querySelector('.expanded')?.classList.remove('expanded');
   caption.textContent = '';
   startWheelTimer();
 }
-wheel.onpointerleave = () => { if (!wheel.contains(document.activeElement)) resetWheel(); };
-wheel.onfocusout = event => { if (!wheel.contains(event.relatedTarget) && !wheel.matches(':hover')) resetWheel(); };
+function scheduleTouchReset() {
+  clearTimeout(touchResetTimer);
+  touchResetTimer = setTimeout(() => {
+    wheel.querySelector('.expanded')?.classList.remove('expanded');
+    caption.textContent = '';
+    startWheelTimer();
+    touchResetTimer = undefined;
+  }, 1000);
+}
+wheel.onpointerleave = event => {
+  if (event.pointerType === 'touch') scheduleTouchReset();
+  else if (!wheel.contains(document.activeElement)) resetWheel();
+};
+wheel.onfocusout = event => {
+  if (touchResetTimer) return;
+  if (!wheel.contains(event.relatedTarget) && !wheel.matches(':hover')) resetWheel();
+};
 refreshWheel();
 startWheelTimer();
